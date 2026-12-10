@@ -656,3 +656,34 @@ button:focus-visible,
   outline: 2px solid var(--saffron);
   outline-offset: 2px;
 }
+
+/* =========================================
+   ERROR MESSAGES
+========================================= */
+
+:root {
+  --error: #a63d32;
+  --error-bg: #f5e4de;
+}
+
+body[data-theme="dark"] {
+  --error: #e8938a;
+  --error-bg: #302321;
+}
+
+/* script.js adds .error-message to a reply bubble when a request fails */
+.error-message .message-content {
+  background: var(--error-bg);
+  border: 1px solid var(--error);
+  border-left-width: 4px;
+}
+
+.error-message .message-label {
+  color: var(--error);
+}
+
+/* Beat the dark-mode .message-content rule, which sets its own background and border */
+body[data-theme="dark"] .error-message .message-content {
+  background: var(--error-bg);
+  border-color: var(--error);
+}
